@@ -4,7 +4,7 @@ int main(void)
 {
     int matrix[3][3];
 
-    // 3行3列の配列に整数を入力する
+    // 9個の整数を3行3列の配列に読み込む
     for (int row = 0; row < 3; row++)
     {
         for (int column = 0; column < 3; column++)
@@ -13,18 +13,20 @@ int main(void)
         }
     }
 
-    // 入力された整数を3行3列で表示する
+    // 行と列を入れ替えて、転置行列を表示する
     for (int row = 0; row < 3; row++)
     {
         for (int column = 0; column < 3; column++)
         {
-            if (row != 0 || column != 0)
-            {
-                printf(",");
-            }
+            printf("%d", matrix[column][row]);
 
-            printf("%d", matrix[row][column]);
+            if (column < 2)
+            {
+                printf(" ");
+            }
         }
+
+        printf("\n");
     }
 
     return 0;
